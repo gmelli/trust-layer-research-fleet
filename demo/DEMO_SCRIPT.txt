@@ -1,0 +1,36 @@
+TRUST-LAYER RESEARCH FLEET — 90-SECOND DEMO SCRIPT + PRE-RECORD PLAN
+
+Finalist demo is ~3 min + Q&A, top-5 only. PRE-RECORD by ~5:00 PM regardless
+(submit = YES; pre-record = outage insurance against venue wifi / credits).
+
+--- 90-SECOND LIVE SCRIPT ---
+0:00-0:15  HOOK. "Research agents hallucinate. This one refuses to."
+           Show the one command: `python run.py --demo`
+0:15-0:45  RUN. The researcher answers a question through the You.com Deep
+           Research API (live web, not a training snapshot). Claims are
+           extracted. The adversarial pool starts.
+0:45-1:10  THE KILL. Verifiers run. A plausible-but-false claim flips to RED
+           with the refuting evidence on screen; the true claims stay GREEN.
+           (In testing it also caught a SECOND error nobody planted — let that
+           land.) This is the moment.
+1:10-1:30  CLOSE. "One command, any machine — here's the repo. No claim ships
+           unverified." Show the single run command + the repo URL.
+
+--- PRE-RECORD (DO THIS BY 5:00 PM) ---
+1. Screen-record ONE clean end-to-end run: `python run.py --demo`
+   (trap fact in -> RED out, with green claims for contrast).
+2. Keep the file local (don't depend on venue wifi to replay it).
+3. `demo/last_run.txt` holds a captured plain-text transcript of a real run as
+   a text backup if screen capture fails.
+4. If the live run is risky (wifi/credits), play the recording — still demo-complete.
+
+--- Q&A PREP (likely judge questions) ---
+ - "How do the verifiers decide?" -> Each is prompted to refute under a distinct
+   lens; a claim needs to survive N independent refutation attempts. Majority
+   refute -> red, any refute -> yellow, clean -> green.
+ - "What stops the verifiers from also hallucinating?" -> A refutation only counts
+   if it cites specific contradicting evidence; a bare 'that's wrong' is discarded.
+ - "Does it run outside today?" -> Yes — one command, keys from env, offline
+   fixture path needs no You.com credits. That's the COMPOUND answer.
+ - "Why You.com?" -> The Deep Research API is the grounding substrate; the trust
+   layer is exactly the demo a Deep-Research API company most wants built on it.

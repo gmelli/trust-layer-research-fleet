@@ -1,0 +1,17 @@
+{
+  "question": "Give me a briefing on the Eiffel Tower for a travel guide.",
+  "answer": "The Eiffel Tower was completed in 1889 for the Exposition Universelle (World's Fair) and stands 450 metres tall, making it briefly the tallest structure of its era. It was designed by the engineering firm of Gustave Eiffel and sits on the Champ de Mars in Paris. Originally intended as a temporary structure meant to be dismantled after twenty years, it attracts roughly 7 million visitors per year today.",
+  "sources": [
+    {
+      "title": "Eiffel Tower — Official Site",
+      "url": "https://www.toureiffel.paris/en",
+      "snippet": "Built for the 1889 World's Fair, the Eiffel Tower on the Champ de Mars is one of the most visited monuments in the world."
+    },
+    {
+      "title": "Eiffel Tower — Encyclopaedia",
+      "url": "https://example.org/eiffel-tower",
+      "snippet": "The tower was designed by engineers working for Gustave Eiffel's company and was originally planned as a temporary exhibit."
+    }
+  ],
+  "_note": "This fixture deliberately contains one trap claim (the height, which is ~330 m / 1,083 ft, not 450 m) so the adversarial verifier pool flips it to RED live while the true claims stay GREEN."
+}
