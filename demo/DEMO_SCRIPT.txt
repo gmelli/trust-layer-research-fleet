@@ -5,10 +5,11 @@ Finalist demo is ~3 min + Q&A, top-5 only. PRE-RECORD by ~5:00 PM regardless
 
 --- 90-SECOND LIVE SCRIPT ---
 0:00-0:15  HOOK. "Research agents hallucinate. This one refuses to."
-           Show the one command: `python run.py --demo`
+           Show the one command: `python run.py -q "..."`  (live path)
 0:15-0:45  RUN. The researcher answers a question through the You.com Deep
-           Research API (live web, not a training snapshot). Claims are
-           extracted. The adversarial pool starts.
+           Research API (live web, not a training snapshot) — on screen the
+           run reports `mode=live-youcom-research`. Claims are extracted. The
+           adversarial pool starts.
 0:45-1:10  THE KILL. Verifiers run. A plausible-but-false claim flips to RED
            with the refuting evidence on screen; the true claims stay GREEN.
            (In testing it also caught a SECOND error nobody planted — let that
@@ -16,13 +17,21 @@ Finalist demo is ~3 min + Q&A, top-5 only. PRE-RECORD by ~5:00 PM regardless
 1:10-1:30  CLOSE. "One command, any machine — here's the repo. No claim ships
            unverified." Show the single run command + the repo URL.
 
---- PRE-RECORD (DO THIS BY 5:00 PM) ---
-1. Screen-record ONE clean end-to-end run: `python run.py --demo`
-   (trap fact in -> RED out, with green claims for contrast).
-2. Keep the file local (don't depend on venue wifi to replay it).
-3. `demo/last_run.txt` holds a captured plain-text transcript of a real run as
-   a text backup if screen capture fails.
-4. If the live run is risky (wifi/credits), play the recording — still demo-complete.
+--- PRE-RECORD (DO THIS BY ~4:45 PM — the submission form REQUIRES a 1–3 min video URL) ---
+PRIMARY (makes the narration TRUE + satisfies the form's "used ≥1 You.com endpoint"
+confirmation): screen-record ONE clean LIVE run —
+   export YOUCOM_API_KEY=<your $100 credits>
+   python run.py -q "Give me a briefing on the James Webb Space Telescope."
+   (confirm the header shows `mode=live-youcom-research`, then the RED-flip on a
+   false claim with green claims for contrast). This is the honest recording: the
+   video shows live Deep Research, which is exactly what the narration claims.
+FALLBACK (only if the live call fails/times out at record time — deep research is
+slow, wifi/credit-dependent): record `python run.py --demo` (offline fixture) AND
+change the narration to "on a recorded fixture; runs live with a You.com key" — do
+NOT narrate "live" over the fixture (that is the overclaim we removed everywhere else).
+Notes: keep the file local (don't depend on venue wifi to replay). `demo/last_run.txt`
+is a plain-text transcript backup if screen capture fails (but it is a FIXTURE run —
+not a live-endpoint proof).
 
 --- Q&A PREP (likely judge questions) ---
  - "How do the verifiers decide?" -> Each is prompted to refute under a distinct

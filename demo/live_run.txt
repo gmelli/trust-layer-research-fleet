@@ -1,0 +1,304 @@
+  · Researcher answering via anthropic:claude-opus-5 ...
+  · Extracting atomic claims ...
+  · Adversarial pool verifying 42 claims (3 verifiers each) ...
+
+  TRUST-LAYER RESEARCH FLEET
+  backend=anthropic:claude-opus-5  mode=live-youcom-research  verifiers=3  98.2s
+
+  Question:
+    Give me a briefing on the James Webb Space Telescope.
+
+  Answer (grounded):
+    James Webb Space Telescope (JWST) – Briefing • Nature and role – Large space-based infrared
+    observatory; scientific successor/complement to Hubble and Spitzer. [[1, 2]] – Designed for
+    high-sensitivity, high-resolution infrared astronomy to study objects too faint, distant, or
+    dust-obscured for Hubble. [[3, 4]] • Launch, location, operations – Launched 25 Dec 2021 on
+    an Ariane 5 rocket from Europe’s Spaceport, Kourou, French Guiana. [[5, 6]] – Orbits around
+    the Sun–Earth L2 Lagrange point, ~1.5 million km from Earth. [[2, 7]] – International
+    project led by NASA with ESA and CSA; ~20,000 people involved over decades. [[5, 8]] • Key
+    design features – Primary mirror: 6.5 m segmented mirror (18 hexagonal segments), largest
+    telescope ever placed in space. [[5, 3]] – Wavelength coverage: ~0.6–28 microns (orange/red
+    visible to mid‑infrared). [[6]] – Sensitivity: can detect objects up to ~100× fainter than
+    Hubble and probe back to very early cosmic times (redshift ≳ 10–20). [[3]] – Five‑layer
+    sunshield roughly the size of a tennis court, reducing heat from Sun/Earth/Moon by a factor
+    >1,000,000 to keep instruments at cryogenic temperatures. [[5, 9, 6]] • Instruments –
+    NIRCam: Near-Infrared Camera, primary imager for 0.6–5 μm, optimized to find “first light”
+    galaxies in the early universe. [[9, 6]] – NIRSpec: Near-Infrared Spectrograph, can take
+    spectra of up to ~100 objects at once using programmable microshutters. [[9, 6]] – MIRI:
+    Mid-Infrared Instrument, camera and spectrograph for 5–28 μm, cooled to ~–266 °C with a
+    dedicated cryocooler. [[6]] – FGS/NIRISS: Fine Guidance Sensor plus Near-Infrared Imager and
+    Slitless Spectrograph, used for precise pointing and exoplanet/other science observations.
+    [[6]] • Core science objectives – Early universe and first galaxies: observe the first
+    luminous objects and galaxy formation soon after the Big Bang. [[10, 9]] – Galaxy assembly
+    and evolution across cosmic time. [[2, 11]] – Star and planet formation: study birth of
+    stars and protoplanetary disks embedded in dust clouds (where infrared is crucial). [[2,
+    10]] – Exoplanets and habitability: characterize atmospheres of exoplanets, search for key
+    molecules (e.g., water, CO₂) and conditions relevant to life. [[11, 12]] – Solar system
+    studies: detailed infrared views of planets, moons, comets, and small bodies in our own
+    system. [[10, 12]] • Notable early results (representative examples) – Deep universe: Found
+    record‑distance galaxies, including JADES‑GS‑z14‑0 at redshift ~14.3, seen ~290 million
+    years after the Big Bang, more luminous and massive than expected for that era, challenging
+    models of early galaxy formation. [[3, 13]] – Star‑forming regions: Produced highly detailed
+    images of regions like the Tarantula Nebula (30 Doradus), revealing complex young star
+    populations and gas structures. [[14]] – Exoplanets/brown dwarfs: Observed objects such as
+    the silicate‑cloud brown dwarf VHS 1256 b, ~72 light‑years away, showing clouds and
+    atmospheric complexity not previously resolved. [[14]] – Galaxy clusters and lensing: Imaged
+    massive clusters like El Gordo, revealing strongly lensed background galaxies and enabling
+    studies of dark matter and high‑redshift galaxies. [[15]] • Programmatic context – Concept
+    originated in the 1990s as the “Next Generation Space Telescope”; renamed to honor NASA’s
+    second administrator, James E. Webb. [[7]] – Built as a “once‑in‑a‑generation” flagship
+    observatory intended to operate for at least 5 years (goal ~10+), extending Hubble’s legacy
+    with infrared capability. [[11, 7]] In sum: JWST is a 6.5‑m class infrared observatory at
+    Sun–Earth L2, launched in 2021, equipped with four major instruments and a large sunshield,
+    designed to probe every phase of cosmic history—from the first galaxies to exoplanet
+    atmospheres and our own solar system—with far greater infrared sensitivity and resolution
+    than any previous space telescope. [[10, 2, 1]]
+
+  Per-claim verdicts:
+
+  1. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope is a large space-based infrared observatory.
+       ↳ confirmed by: NASA's Webb FAQs states it is "a large, space-based observatory, optimized
+         for infrared wavelengths," with a 6.5-meter primary mirror; the claim contains no
+         numerical figures to contest.
+
+  2. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope is the scientific successor to the Hubble Space
+       Telescope.
+       ↳ confirmed by: eoPortal states "The premier mission is the scientific successor to NASA's
+         iconic Hubble and Spitzer space telescopes," and ESA notes agencies collaborated since
+         1996 on "a successor to the Hubble Space Telescope"; the claim contains no numerical
+         figures to dispute.
+
+  3. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope is a successor/complement to the Spitzer Space Telescope.
+       ↳ confirmed by: eoPortal states JWST "is the scientific successor to NASA's iconic Hubble
+         and Spitzer space telescopes, built to complement and further the scientific discoveries
+         of these and other missions," and no numerical figures in the claim are in dispute.
+
+  4. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope was launched on 25 December 2021.
+       ↳ confirmed by: NASA and ESA both state Webb launched 25 December 2021 on an Ariane 5 from
+         French Guiana; the only differing figure (ESA fact sheet's 'no earlier than 24 Dec
+         2021') is a pre-launch estimate.
+
+  5. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope was launched on an Ariane 5 rocket.
+       ↳ confirmed by: ESA and NASA sources confirm JWST launched 25 December 2021 on an Ariane 5
+         ECA rocket from Kourou, French Guiana; no numerical claim is at issue.
+
+  6. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope was launched from Europe's Spaceport in Kourou, French
+       Guiana.
+       ↳ confirmed by: NASA states the Ariane 5 launched JWST on Dec 25, 2021 from the ELA-3
+         Launch Zone of Europe's Spaceport at the Guiana Space Centre in Kourou, French Guiana,
+         matching ESA's factsheet.
+
+  7. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope orbits around the Sun–Earth L2 Lagrange point.
+       ↳ confirmed by: ESA's JWST fact sheet states the telescope operates ~1.5 million km from
+         Earth 'in an orbit around the second Lagrange point of the Sun-Earth system', matching
+         the claim.
+
+  8. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The Sun–Earth L2 Lagrange point is about 1.5 million kilometers from Earth.
+       ↳ confirmed by: ESA's JWST fact sheet states the telescope orbits the Sun–Earth L2 point
+         approximately 1.5 million kilometres from Earth (about four times the Earth–Moon
+         distance), matching the claimed figure.
+
+  9. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope is an international project led by NASA with the European
+       Space Agency and the Canadian Space Agency.
+       ↳ confirmed by: ESA's JWST fact sheet states ESA, NASA and the Canadian Space Agency have
+         collaborated since 1996 on the Hubble successor, with NASA leading; no numerical claims
+         are made in the statement to dispute.
+
+  10. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       About 20,000 people were involved in the James Webb Space Telescope project over
+       decades.
+       ↳ confirmed by: The JWST mission overview paper (Gardner et al., ADS) states "20,000
+         people realized that vision as the 6.5 m James Webb Space Telescope" and thanks "the
+         20,000 team members."
+
+  11. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope's primary mirror is 6.5 meters across.
+       ↳ confirmed by: Multiple sources (NASA/webbtelescope 'a 6.5-meter primary mirror', ESA
+         factsheet, eoPortal, EBSCO '21.3 feet (6.5 meters)') confirm the 6.5 m aperture.
+
+  12. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope's primary mirror is segmented into 18 hexagonal segments.
+       ↳ confirmed by: NASA's mirrors fact sheet references 'the 18 mirror segment' primary,
+         matching the claim of 18 hexagonal segments forming the 6.5 m mirror.
+
+  13. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope has the largest mirror of any telescope ever placed in
+       space.
+       ↳ confirmed by: Multiple sources confirm JWST's 6.5-meter primary mirror is the largest in
+         space (NASA: "Webb is the largest telescope ever placed in space"; Wikipedia: "It is the
+         largest telescope in space"), exceeding Hubble's 2.4 m and Herschel's 3.5 m.
+
+  14. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope covers wavelengths of approximately 0.6 to 28 microns.
+       ↳ confirmed by: The ESA Webb factsheet states "The wavelength range covered by Webb's
+         scientific instruments is about 0.6 μm to 28 μm," matching the claim exactly.
+
+  15. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope can detect objects up to about 100 times fainter than
+       Hubble can.
+       ↳ confirmed by: Wikipedia states JWST "can detect objects up to 100 times fainter than
+         Hubble can," matching the claim's figure.
+
+  16. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope can probe back to redshifts of roughly 10 to 20.
+       ↳ confirmed by: Wikipedia states JWST can observe objects back to redshift z≈20 (~180
+         million years after the Big Bang), and its confirmed record galaxy JADES-GS-z14-0 sits
+         at z=14.32, consistent with a ~10–20 range.
+
+  17. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope has a five-layer sunshield roughly the size of a tennis
+       court.
+       ↳ confirmed by: NASA states "Webb's innovative 5 layer sunshield" and both ESA and NASA
+         describe it as tennis-court sized ("a tennis court sized five-layer sunshield"),
+         matching the claim's five layers and size approximation.
+
+  18. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       The James Webb Space Telescope's sunshield reduces heat from the Sun, Earth and Moon by
+       a factor greater than 1,000,000.
+       ↳ confirmed by: The UArizona/JWST mission page states Webb's five-layer sunshield
+         "attenuates heat from the Sun more than a million times," and NASA notes the shield
+         protects against infrared radiation of the Sun, Earth, and Moon, consistent with a
+         factor >1,000,000.
+
+  19. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       NIRCam is the James Webb Space Telescope's Near-Infrared Camera and its primary imager,
+       covering 0.6–5 microns.
+       ↳ confirmed by: NIRCam is JWST's primary imager covering 0.6–5 μm, consistent with ESA's
+         statement that Webb's instruments span ~0.6–28 μm with the short-wavelength end set by
+         the near-infrared camera.
+
+  20. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       NIRCam is optimized to find 'first light' galaxies in the early universe.
+       ↳ confirmed by: The Mission | JWST source states NIRCam "was conceived to carry out the
+         telescope's original purpose: to discover what astronomers refer to as 'first light'
+         galaxies at the moment of their formation in the very early universe," and the claim
+         contains no numerical figures to dispute.
+
+  21. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       NIRSpec is the James Webb Space Telescope's Near-Infrared Spectrograph.
+       ↳ confirmed by: ESA's Webb factsheet lists "the NIRSpec near-infrared spectrograph" among
+         Webb's four instruments; no numerical claims are made.
+
+  22. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       NIRSpec can take spectra of up to about 100 objects at once using programmable
+       microshutters.
+       ↳ confirmed by: The JWST mission page states "One instrument (NIRSpec) has programmable
+         microshutters, which enable observation of up to 100 objects simultaneously."
+
+  23. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       MIRI is the James Webb Space Telescope's Mid-Infrared Instrument, a camera and
+       spectrograph covering 5–28 microns.
+       ↳ confirmed by: ESA's Webb factsheet lists MIRI as the mid-infrared camera and
+         spectrograph and gives Webb's total range as ~0.6–28 μm, consistent with MIRI's standard
+         4.9–28.8 μm (≈5–28 micron) coverage.
+
+  24. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       MIRI is cooled to about −266 °C with a dedicated cryocooler.
+       ↳ confirmed by: ESA's Webb factsheet states "The mid-infrared instrument MIRI is cooled
+         down even further, to –266 °C by using an innovative cooling system" (~7 K, matching
+         MIRI's dedicated cryocooler).
+
+  25. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       FGS/NIRISS is the James Webb Space Telescope's Fine Guidance Sensor plus Near-Infrared
+       Imager and Slitless Spectrograph.
+       ↳ confirmed by: ESA's Webb factsheet lists "the FGS-NIRISS combined fine guidance sensor
+         and near-infrared imager and slitless spectrograph" among Webb's four instruments,
+         matching the claim exactly; no numerical figures are at issue.
+
+  26. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       FGS/NIRISS is used for precise pointing and exoplanet and other science observations.
+       ↳ confirmed by: ESA's Webb factsheet describes FGS-NIRISS as the "combined fine guidance
+         sensor and near-infrared imager and slitless spectrograph," matching the claim's dual
+         pointing-plus-science role (NIRISS is notably used for exoplanet transit spectroscopy);
+         no numerical figures are present to contest.
+
+  27. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       A core science objective of JWST is to observe the first luminous objects and galaxy
+       formation soon after the Big Bang.
+       ↳ confirmed by: Sources state Webb will "study every phase in the history of our Universe,
+         ranging from the first luminous glows after the Big Bang," and NIRCam was conceived to
+         find 'first light' galaxies; no numerical claims are made.
+
+  28. 🟡 [YELLOW]  (refute 0 / support 1 / unsure 2)
+       A core science objective of JWST is studying galaxy assembly and evolution across cosmic
+       time.
+
+  29. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       A core science objective of JWST is studying the birth of stars and protoplanetary disks
+       embedded in dust clouds.
+       ↳ confirmed by: JWST's four core science themes explicitly include 'The Birth of Stars and
+         Protoplanetary Systems,' consistent with its infrared design to peer through dust
+         clouds, and the claim contains no numerical figures to dispute.
+
+  30. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       A core science objective of JWST is characterizing exoplanet atmospheres and searching
+       for molecules such as water and carbon dioxide.
+       ↳ confirmed by: JWST's stated science themes include planetary systems and the origins of
+         life, with ESA/Webb noting instruments provide data to 'analyse the materials that make
+         up... the atmospheres of planets,' and JWST has detected CO2 and water in exoplanet
+         atmospheres (e.g., WASP-39b); the claim contains no numerical figures to dispute.
+
+  31. 🟡 [YELLOW]  (refute 0 / support 0 / unsure 3)
+       A core science objective of JWST is detailed infrared observation of solar system
+       planets, moons, comets, and small bodies.
+
+  32. 🟡 [YELLOW]  (refute 0 / support 1 / unsure 2)
+       JWST found the record-distance galaxy JADES-GS-z14-0 at a redshift of about 14.3.
+
+  33. 🟡 [YELLOW]  (refute 0 / support 1 / unsure 2)
+       JADES-GS-z14-0 is seen about 290 million years after the Big Bang.
+
+  34. 🟡 [YELLOW]  (refute 0 / support 1 / unsure 2)
+       JADES-GS-z14-0 is more luminous and massive than expected for its era, challenging
+       models of early galaxy formation.
+
+  35. 🟡 [YELLOW]  (refute 0 / support 0 / unsure 3)
+       JWST produced highly detailed images of the Tarantula Nebula, also known as 30 Doradus.
+
+  36. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       JWST observed the silicate-cloud brown dwarf VHS 1256 b.
+       ↳ confirmed by: Space.com reports JWST observed silicate-rich clouds on the brown dwarf
+         VHS 1256 b, 72 light-years away, orbiting two red dwarfs.
+
+  37. 🟢 [GREEN]  (refute 0 / support 3 / unsure 0)
+       VHS 1256 b is about 72 light-years away.
+       ↳ confirmed by: Space.com's JWST coverage states VHS 1256 b orbits two red dwarf stars '72
+         light-years from Earth,' matching the claim.
+
+  38. 🟡 [YELLOW]  (refute 0 / support 0 / unsure 3)
+       JWST imaged the massive galaxy cluster El Gordo, revealing strongly lensed background
+       galaxies.
+
+  39. 🟡 [YELLOW]  (refute 0 / support 1 / unsure 2)
+       The James Webb Space Telescope concept originated in the 1990s as the 'Next Generation
+       Space Telescope'.
+
+  40. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       The James Webb Space Telescope was named to honor James E. Webb, NASA's second
+       administrator.
+       ↳ confirmed by: ESA fact sheet states "The James Webb Space Telescope honours NASA's
+         second administrator, James E. Webb, who headed the agency from February 1961 to October
+         1968," matching the claim.
+
+  41. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       The James Webb Space Telescope was intended to operate for at least 5 years, with a goal
+       of about 10 or more years.
+       ↳ confirmed by: ESA JWST Fact Sheet states "Mission end: Nominal duration is 5 years; goal
+         is 10 years," matching the claim.
+
+  42. 🟢 [GREEN]  (refute 0 / support 2 / unsure 1)
+       The James Webb Space Telescope is equipped with four major instruments.
+       ↳ confirmed by: ESA's Webb factsheet states "Webb carries four state-of-the-art science
+         instruments: MIRI, NIRSpec, NIRCam, and FGS-NIRISS," matching the claim.
+
+  34 green   8 yellow   0 red   —   no claim shipped unverified.
+

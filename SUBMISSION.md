@@ -6,7 +6,7 @@
 
 **TRACK:** Multi-Agent Systems
 
-**REPO:** <PASTE REPO URL> — runs end-to-end from a single command.
+**REPO:** https://github.com/gmelli/trust-layer-research-fleet — runs end-to-end from a single command.
 
 **ONE-LINER:** A multi-agent research pipeline where no claim ships unverified —
 a researcher agent answers via the You.com Deep Research API, then a pool of
