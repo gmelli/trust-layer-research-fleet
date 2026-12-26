@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Trust-Layer Research Fleet — one-command entrypoint.
 
-  python run.py --demo                         # offline, trap fact -> RED (no keys needed except LLM)
+  python run.py --demo                         # recorded research, trap fact -> RED (paid LLM calls, no You.com key)
   python run.py --question "your question"     # live: You.com research + adversarial verify
   python run.py --demo --json                  # machine-readable output
 
@@ -24,7 +24,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Trust-Layer Research Fleet")
     ap.add_argument("--question", "-q", help="research question to answer and verify")
     ap.add_argument("--demo", action="store_true",
-                    help="run the offline demo fixture (trap fact flips to RED)")
+                    help="use the recorded research; the model calls are live and paid (trap fact flips to RED)")
     ap.add_argument("--verifiers", "-n", type=int, default=3,
                     help="adversarial verifiers per claim (default 3)")
     ap.add_argument("--json", action="store_true", help="emit JSON instead of a report")

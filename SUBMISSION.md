@@ -44,8 +44,8 @@ Multi-agent, modular, pluggable LLM backend, one-command runnable.
 market/competitor research — anywhere a wrong "fact" in an AI answer is expensive.
 
 **DEMO (UX 15%):** 90 seconds — watch a plausible-but-false claim get flipped to
-🔴 RED live, with the true claims staying 🟢 GREEN. Runs offline from a recorded
-research fixture, so the demo is complete with no live credits.
+🔴 RED live, with the true claims staying 🟢 GREEN. Runs from a recorded
+research fixture, so the demo needs no You.com credits; the model calls are live and paid.
 
 **TEAM:** Solo — Gabor Melli.
 

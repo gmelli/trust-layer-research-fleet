@@ -37,22 +37,40 @@ fail for different reasons instead of the pool redundantly agreeing.
 
 ## Run it — the reproducible proof
 
+Set up:
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...          # the reasoning backend (see below)
+# the reasoning backend, see below
+export ANTHROPIC_API_KEY=...
+```
 
-# Offline demo — no You.com key needed. A trap fact flips to RED, live:
+**The demo makes paid calls on your Anthropic account**, about 25 for 8 claims.
+It reads recorded research, so it needs no You.com key, but it does need the
+internet. A trap fact flips to RED, live:
+
+```bash
 python run.py --demo
+```
 
-# Live research — set your $100 You.com hackathon credits and ask anything:
+**Live research costs more:** one paid You.com research call and many paid Claude
+calls, over 100 in the recorded run (42 claims, 3 verifiers each). Without a
+You.com key it answers from the recorded research, whatever you ask.
+
+```bash
 export YOUCOM_API_KEY=...
 python run.py --question "Give me a briefing on the James Webb Space Telescope."
 ```
 
-Runs from a handful of commands on a fresh machine. The `--demo` path needs
-**only** the reasoning-backend key — no venue wifi, no team, no live credits —
-so the demo is complete even if everything else is down.
+`demo/run_live.sh` does one live run, at the same cost, and reads the keys from
+`.env`: after the setup above, `cp -n .env.example .env` (it keeps a `.env` you
+already have) and fill in both keys. It
+writes its output over `demo/live_run.txt`, also when the run fails. Then:
+
+```bash
+bash demo/run_live.sh
+```
 
 ### What the demo shows
 
@@ -78,8 +96,10 @@ backend:
   only key `python run.py --demo` needs.
 - **OpenAI-compatible** endpoints via `TRUSTFLEET_LLM_BACKEND=openai` +
   `TRUSTFLEET_LLM_BASE_URL`. Point it at **Parasail's grounded-inference cloud**
-  to run open-weight verifiers there instead. (Set the base URL + `PARASAIL_API_KEY`;
-  no key was bundled, so this path is config-ready, not hard-wired.)
+  to run open-weight verifiers there instead. (Set the base URL + `PARASAIL_API_KEY`
+  + `TRUSTFLEET_LLM_MODEL`, without which it asks for `gpt-4o-mini`, a model
+  OpenAI shuts down on January 14, 2027; no key was bundled, so this path is
+  config-ready, not hard-wired.)
 
 See `.env.example` for every knob.
 
@@ -91,20 +111,20 @@ See `.env.example` for every knob.
 | Technical 25% | Multi-agent verifier architecture, distinct-lens pool, concurrent verification, pluggable backend, one-command run |
 | Impact 20% | Hallucination / trust — the search-API's own core problem |
 | UX 15% | 🟢 / 🟡 / 🔴 per claim with refuting evidence, readable at a glance |
-| Presentation 15% | This repo runs from a fresh checkout; the demo needs no live credits |
+| Presentation 15% | This repo runs from a fresh checkout; the demo needs no You.com credits |
 
 ## Architecture (files)
 
 | File | Role |
 |---|---|
 | `run.py` | one-command entrypoint |
-| `trustfleet/researcher.py` | You.com-grounded researcher (+ offline fixture) |
+| `trustfleet/researcher.py` | You.com-grounded researcher (+ recorded fixture) |
 | `trustfleet/claims.py` | claim extraction |
 | `trustfleet/verifiers.py` | **adversarial verifier pool + green/yellow/red gate** |
 | `trustfleet/pipeline.py` | orchestration |
 | `trustfleet/llm.py` | pluggable backend (Anthropic default, OpenAI-compatible/Parasail) |
 | `trustfleet/render.py` | terminal report |
-| `fixtures/demo_research.json` | recorded research for the offline demo |
+| `fixtures/demo_research.json` | recorded research for the `--demo` run |
 | `demo/` | 90-second demo script + runner |
 
 ## Provenance
