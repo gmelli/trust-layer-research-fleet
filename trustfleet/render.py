@@ -39,7 +39,7 @@ def render(result: dict[str, Any], no_color: bool = False) -> str:
     lines.append(c("bold", "  Question:"))
     lines.append(f"    {result['question']}")
     lines.append("")
-    lines.append(c("bold", "  Answer (grounded):"))
+    lines.append(c("bold", "  Answer:"))
     for chunk in _wrap(result["answer"], 92):
         lines.append(f"    {chunk}")
     lines.append("")
@@ -54,8 +54,9 @@ def render(result: dict[str, Any], no_color: bool = False) -> str:
             else f"{_DOT[label]} [{_WORD[label].strip()}]"
         )
         tally = v["tally"]
+        dead = f" / no answer {tally['no_answer']}" if tally["no_answer"] else ""
         tally_s = c("dim", f"(refute {tally['refuted']} / support {tally['supported']} "
-                           f"/ unsure {tally['uncertain']})")
+                           f"/ unsure {tally['uncertain']}{dead})")
         lines.append(f"  {i}. {badge}  {tally_s}")
         for chunk in _wrap(v["claim"], 88):
             lines.append(f"       {chunk}")
@@ -67,9 +68,26 @@ def render(result: dict[str, Any], no_color: bool = False) -> str:
         lines.append("")
 
     counts = result["counts"]
+    sent, dead = result["checks"]["sent"], result["checks"]["no_answer"]
     summary = (f"  {counts['green']} green   {counts['yellow']} yellow   "
-               f"{counts['red']} red   —   no claim shipped unverified.")
+               f"{counts['red']} red")
+    total = f"  {sent} checks, {dead} gave no answer"
+    undecided = sum(1 for v in result["claims"] if not v["tally"]["refuted"] and not v["tally"]["supported"])
+    if not result["claims"]:
+        total += ": no claim was found, so nothing was checked."
+    elif not sent:
+        total += ": no verifier ran, so nothing was checked."
+    elif dead == sent:
+        total += " (--json shows why): no claim was verified."
+    elif dead:
+        total += " (--json shows why): not every claim was fully checked."
+    elif undecided:  # every check answered, but none could say yes or no
+        total += f": no verifier could decide {undecided} of the claims."
+    else:
+        summary += "   —   no extracted claim shipped unverified."
+        total += "."
     lines.append(c("bold", summary))
+    lines.append(c("bold", total))
     lines.append("")
     return "\n".join(lines)
 

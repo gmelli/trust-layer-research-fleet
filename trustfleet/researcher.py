@@ -4,11 +4,11 @@ Live path (when YOUCOM_API_KEY is set): sends the question to the You.com
 **Research API** (Deep Research) — which runs multiple searches, reads through
 sources, and returns a synthesized, inline-cited answer over live web content.
 The researcher never answers from a stale training snapshot; the whole answer is
-built over live, cited web content. The adversarial verifier pool then refutes
-each claim in *You.com's own Deep Research output* before it is accepted.
+built over live, cited web content. The adversarial verifier pool then tries to
+refute each claim it finds in *You.com's own Deep Research output*, and labels it.
 
-Offline path (--demo, or no key): loads a recorded research fixture so the whole
-pipeline is demo-complete on a fresh machine with no live credits.
+Recorded path (--demo, or no key): recorded research, paid model calls. It loads
+a fixture, so the pipeline runs on a fresh machine with no You.com credits.
 
 You.com surface is configurable so it can be pinned to the workshop docs without
 code changes:

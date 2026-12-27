@@ -1,7 +1,7 @@
 """Claim extraction — split a research answer into atomic factual claims.
 
-Each claim is a single, independently checkable assertion. Vague or purely
-subjective sentences are dropped so the verifier pool only judges facts.
+Each claim is a single, independently checkable assertion. The model is asked to
+drop vague or purely subjective sentences; the code does not check that it did.
 """
 
 from __future__ import annotations

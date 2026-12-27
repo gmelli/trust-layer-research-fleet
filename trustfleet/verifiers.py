@@ -1,10 +1,11 @@
 """Adversarial verifier pool — the trust layer.
 
 Each claim faces a pool of N independent verifiers, each prompted to REFUTE it
-and each given a distinct lens (numeric accuracy, dates/attribution, source
-agreement, ...). A refutation only counts if it cites specific contradicting
-evidence — a bare "that's wrong" is discarded. The pool's verdicts are
-aggregated into a single green/yellow/red label per claim.
+and each given a lens in turn: numbers, dates/attribution, source agreement,
+over-claims, and from the fifth on over again. A refutation with no evidence text counts
+as "uncertain"; nothing checks what the evidence says. A verifier that gives no
+answer (an API error, or a reply without a verdict) is counted as such. The
+pool's verdicts are aggregated into a single green/yellow/red label per claim.
 
 This is the acceptance GATE: a claim has to survive a firing squad of skeptics
 to be shown green. It is refutation-as-gate, not post-hoc RAG.
@@ -53,15 +54,28 @@ def _verify_one(
     try:
         out = llm.json(_SYSTEM, user, max_tokens=1500)
     except Exception as exc:  # a dead verifier abstains rather than crashing the run
-        return {"verdict": "uncertain", "evidence": f"verifier error: {exc}", "confidence": 0.0}
-    verdict = str(out.get("verdict", "uncertain")).lower()
+        return _no_answer(f"verifier error: {exc}")
+    verdict = str(out.get("verdict", "")).lower() if isinstance(out, dict) else ""
     if verdict not in ("refuted", "supported", "uncertain"):
+        return _no_answer("verifier error: the reply held no verdict")
+    evidence = str(out.get("evidence") or "").strip()
+    if verdict == "refuted" and not evidence:  # nothing was cited
         verdict = "uncertain"
+    try:
+        confidence = float(out.get("confidence") or 0.0)
+    except (TypeError, ValueError):  # the verdict stands without it
+        confidence = 0.0
     return {
         "verdict": verdict,
-        "evidence": str(out.get("evidence", "")).strip(),
-        "confidence": float(out.get("confidence", 0.0) or 0.0),
+        "evidence": evidence,
+        "confidence": confidence,
+        "answered": True,
     }
+
+
+def _no_answer(why: str) -> dict[str, Any]:
+    """The vote of a check that gave no answer: labelled like "uncertain", counted apart."""
+    return {"verdict": "uncertain", "evidence": why, "confidence": 0.0, "answered": False}
 
 
 def _label(votes: list[dict[str, Any]]) -> str:
@@ -99,7 +113,8 @@ def verify_claim(
         "tally": {
             "refuted": sum(1 for v in votes if v["verdict"] == "refuted"),
             "supported": sum(1 for v in votes if v["verdict"] == "supported"),
-            "uncertain": sum(1 for v in votes if v["verdict"] == "uncertain"),
+            "uncertain": sum(1 for v in votes if v["verdict"] == "uncertain" and v["answered"]),
+            "no_answer": sum(1 for v in votes if not v["answered"]),
         },
     }
 

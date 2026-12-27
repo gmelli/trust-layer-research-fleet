@@ -1,9 +1,10 @@
 # Trust-Layer Research Fleet
 
-> **No research claim ships unverified.** A multi-agent pipeline that answers a
-> question via the **You.com Deep Research API**, then makes a pool of
-> **adversarial verifier agents refute every claim before accepting it** —
-> **🟢 green / 🟡 yellow / 🔴 red per claim**, with the evidence that killed the reds.
+> **Skeptic agents try to refute each claim, and the report counts the checks that
+> gave no answer.** A multi-agent pipeline that answers a question via the
+> **You.com Deep Research API**, then puts each claim it finds in the answer before
+> a pool of **adversarial verifier agents** — **🟢 green / 🟡 yellow / 🔴 red per
+> claim**, with the verifiers' evidence for the reds.
 
 Built at the **You.com Agentic Hackathon @ AWS Builder Loft**, 2026-07-24 · Track: **Multi-Agent Systems**.
 
@@ -22,18 +23,20 @@ verification a **first-class, visible output** instead of an afterthought.
 question
    → researcher agent      (You.com Deep Research API — live web, not a training snapshot)
    → claim extraction      (answer → atomic, independently checkable claims)
-   → adversarial verifier pool   (N agents PER claim, each prompted to REFUTE, each a distinct lens)
+   → adversarial verifier pool   (N agents PER claim, each prompted to REFUTE, lenses in turn)
    → per-claim label       🟢 survives / 🟡 contested / 🔴 refuted   + the evidence
 ```
 
-The twist: the verifiers are prompted to **disagree**, and a refutation only
-counts if it **cites specific contradicting evidence**. A false claim has to
-survive a firing squad of skeptics to be shown green. This is refutation-as-an-
-**acceptance gate**, not post-hoc RAG.
+The twist: the verifiers are prompted to **disagree** and to cite contradicting
+evidence. A refutation with no evidence text counts as unsure; nothing checks
+what the evidence says. A false claim has to survive a firing squad of skeptics
+to be shown green. This is refutation-as-an-**acceptance gate**, not post-hoc RAG.
 
-Each verifier gets a **different lens** — one scrutinizes numbers, one dates and
-attributions, one checks the cited sources, one hunts over-claims — so claims
-fail for different reasons instead of the pool redundantly agreeing.
+The verifiers take **different lenses** in this order: numbers, then dates and
+attributions, then the cited sources, then over-claims (from a fifth verifier on
+they repeat) — so claims fail for different reasons instead of the pool
+redundantly agreeing. The default is three verifiers, so **over-claims are hunted
+only from `-n 4`** on (more paid calls).
 
 ## Run it — the reproducible proof
 
@@ -48,7 +51,7 @@ export ANTHROPIC_API_KEY=...
 
 **The demo makes paid calls on your Anthropic account**, about 25 for 8 claims.
 It reads recorded research, so it needs no You.com key, but it does need the
-internet. A trap fact flips to RED, live:
+internet. One claim in it is false on purpose, for the verifiers to flip to RED:
 
 ```bash
 python run.py --demo
@@ -75,17 +78,26 @@ bash demo/run_live.sh
 ### What the demo shows
 
 The demo fixture contains one deliberately planted false claim (the Eiffel
-Tower's height). In a real run the pool flips it to **🔴 RED** — and, in
-testing, also caught a *second, unplanted* error in the same answer. That's the
-point: the gate finds what a human reader would miss.
+Tower's height). In testing the pool flipped it to **🔴 RED** — and also
+caught a *second, unplanted* error in the same answer. That's the point: the
+gate can find what a human reader would miss.
+
+An example of the output. Its last two lines are written from the current code,
+not copied from a run:
 
 ```
 3. 🔴  RED   (refute 3 / support 0 / unsure 0)
      The Eiffel Tower stands 450 metres tall.
      ↳ refuted by: The Eiffel Tower is about 330 m tall including antennas, not 450 metres.
 
-6 green   0 yellow   2 red   —   no claim shipped unverified.
+6 green   0 yellow   2 red   —   no extracted claim shipped unverified.
+24 checks, 0 gave no answer.
 ```
+
+A check that gets no answer (an API error, for one) is counted in the report and
+in `--json`. The line "no extracted claim shipped unverified" is then left out,
+as it is when no verifier could say yes or no to some claim. It speaks only of
+the claims the model extracted from the answer.
 
 ## The reasoning backend is pluggable
 
@@ -108,7 +120,7 @@ See `.env.example` for every knob.
 | Criterion | This project |
 |---|---|
 | Innovation 25% | Adversarial refutation as an **acceptance gate** over Deep Research — not generic RAG |
-| Technical 25% | Multi-agent verifier architecture, distinct-lens pool, concurrent verification, pluggable backend, one-command run |
+| Technical 25% | Multi-agent verifier architecture, lens-by-lens pool, concurrent verification, pluggable backend, one-command run |
 | Impact 20% | Hallucination / trust — the search-API's own core problem |
 | UX 15% | 🟢 / 🟡 / 🔴 per claim with refuting evidence, readable at a glance |
 | Presentation 15% | This repo runs from a fresh checkout; the demo needs no You.com credits |
@@ -130,6 +142,8 @@ See `.env.example` for every knob.
 ## Provenance
 
 You.com Agentic Hackathon, AWS Builder Loft, San Francisco, 2026-07-24. Solo — Gabor Melli.
+`SUBMISSION.md` and `demo/DEMO_SCRIPT.txt` are the texts of July 24, 2026; this
+README says what the code does today.
 
 ## License
 

@@ -36,6 +36,10 @@ def run(
     counts = {"green": 0, "yellow": 0, "red": 0}
     for v in verdicts:
         counts[v["label"]] += 1
+    checks = {
+        "sent": sum(len(v["votes"]) for v in verdicts),
+        "no_answer": sum(v["tally"]["no_answer"] for v in verdicts),
+    }
 
     return {
         "question": r["question"],
@@ -46,5 +50,6 @@ def run(
         "n_verifiers": n_verifiers,
         "claims": verdicts,
         "counts": counts,
+        "checks": checks,
         "elapsed_s": round(time.monotonic() - started, 1),
     }
